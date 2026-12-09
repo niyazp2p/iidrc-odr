@@ -1,26 +1,174 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* =========================================================
+     1. STRICT 3-COLOR BRAND PALETTE (ZERO PURE WHITE)
+     ========================================================= */
+  --color-iidrc-gold: #C6A343;
+  --color-iidrc-navy: #0B132B;
+  --color-iidrc-ivory: #F4F1EA;
+
+  /* =========================================================
+     2. ARCHITECTURAL TYPOGRAPHY (NO CURVY / CURSIVE FONTS)
+     ========================================================= */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-merriweather), Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* =========================================================
+     3. SHADCN / SEMANTIC TOKENS LOCKED TO THE 3-COLOR SYSTEM
+     ========================================================= */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Crisp, modern corporate corner radius (sharp & structured) */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Default Light Surface: Warm Parchment Ivory (#F4F1EA) */
+  --background: #F4F1EA;
+  --foreground: #0B132B;
+
+  /* Cards & Popovers: Warm Parchment Ivory (No pure white) */
+  --card: #F4F1EA;
+  --card-foreground: #0B132B;
+  --popover: #F4F1EA;
+  --popover-foreground: #0B132B;
+
+  /* Primary Action: IIDRC Ochre Gold (#C6A343) with Midnight Navy text */
+  --primary: #C6A343;
+  --primary-foreground: #0B132B;
+
+  /* Secondary Action / Dark Anchor: Imperial Midnight Navy (#0B132B) */
+  --secondary: #0B132B;
+  --secondary-foreground: #F4F1EA;
+
+  /* Muted & Subtle Tonal Depth using only the 3 colors */
+  --muted: rgba(11, 19, 43, 0.06);
+  --muted-foreground: rgba(11, 19, 43, 0.72);
+
+  /* Accent Hover States: Subtle Ochre Gold tint */
+  --accent: rgba(198, 163, 67, 0.16);
+  --accent-foreground: #0B132B;
+
+  /* Destructive states mapped cleanly within institutional palette */
+  --destructive: #0B132B;
+  --destructive-foreground: #C6A343;
+
+  /* Hairline Borders & Form Inputs */
+  --border: rgba(11, 19, 43, 0.16);
+  --input: rgba(11, 19, 43, 0.24);
+  --ring: #C6A343;
+}
+
+/* =========================================================
+   4. HIGH-CONTRAST DARK SECTIONS (FOOTER, VISION, UTILITY BAR)
+   Apply class="surface-navy" to any dark section wrapper
+   ========================================================= */
+.surface-navy {
+  --background: #0B132B;
+  --foreground: #F4F1EA;
+  --card: #0B132B;
+  --card-foreground: #F4F1EA;
+  --popover: #0B132B;
+  --popover-foreground: #F4F1EA;
+  --primary: #C6A343;
+  --primary-foreground: #0B132B;
+  --secondary: #F4F1EA;
+  --secondary-foreground: #0B132B;
+  --muted: rgba(244, 241, 234, 0.08);
+  --muted-foreground: rgba(244, 241, 234, 0.75);
+  --accent: rgba(198, 163, 67, 0.18);
+  --accent-foreground: #F4F1EA;
+  --border: rgba(198, 163, 67, 0.30);
+  --input: rgba(244, 241, 234, 0.25);
+  --ring: #C6A343;
+
+  background-color: #0B132B;
+  color: #F4F1EA;
+}
+
+/* =========================================================
+   5. BASE RESET & INSTITUTIONAL TYPOGRAPHY RULES
+   ========================================================= */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #F4F1EA;
+    color: #0B132B;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Enforce strict non-italic, upright architectural headings */
+  h1, h2, h3 {
+    @apply font-serif tracking-tight font-bold not-italic;
+  }
+
+  h4, h5, h6 {
+    @apply font-sans tracking-tight font-semibold not-italic;
+  }
+
+  /* Tabular numerals for case IDs, fee schedules, and KPI metrics */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Brand text selection highlight */
+  ::selection {
+    background-color: #C6A343;
+    color: #0B132B;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* =========================================================
+   6. REUSABLE INSTITUTIONAL UTILITY CLASSES
+   ========================================================= */
+@layer utilities {
+  .border-gold-hairline {
+    border: 1px solid rgba(198, 163, 67, 0.45);
+  }
+
+  .card-ivory-elevated {
+    background-color: #F4F1EA;
+    border: 1px solid rgba(11, 19, 43, 0.14);
+    box-shadow: 0 10px 30px -10px rgba(11, 19, 43, 0.08);
+  }
+
+  .card-navy-elevated {
+    background-color: #0B132B;
+    border: 1px solid rgba(198, 163, 67, 0.35);
+    box-shadow: 0 12px 32px -8px rgba(11, 19, 43, 0.35);
+  }
 }
